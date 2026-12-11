@@ -1981,13 +1981,19 @@ function handleShortcut(event: KeyboardEvent): void {
     return;
   }
 
+  if (key === 'u' && event.shiftKey) {
+    event.preventDefault();
+    redo();
+    return;
+  }
+
   if (key === 'u' || event.key === 'Backspace') {
     event.preventDefault();
     undo();
     return;
   }
 
-  if (key === 'y' || (key === 'u' && event.shiftKey)) {
+  if (key === 'y') {
     event.preventDefault();
     redo();
   }

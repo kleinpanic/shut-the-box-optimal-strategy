@@ -244,6 +244,22 @@ describe('strategy app shell', () => {
     expect(document.querySelector<HTMLInputElement>('#dice-input')?.value).toBe('6');
   });
 
+  it('restores a redo with the Shift+U shortcut after an undo', async () => {
+    const app = await loadApp();
+
+    pressKey('7');
+    expect(document.querySelector<HTMLInputElement>('#dice-input')?.value).toBe('7');
+
+    pressKey('u');
+    expect(app.textContent).toContain('Waiting for roll');
+
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'u', code: 'KeyU', shiftKey: true, bubbles: true }),
+    );
+    expect(document.querySelector<HTMLInputElement>('#dice-input')?.value).toBe('7');
+    expect(app.textContent).toContain('Close 7');
+  });
+
   it('ignores keyboard shortcuts while typing in the dice input', async () => {
     const app = await loadApp();
 
